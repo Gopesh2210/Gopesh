@@ -1,0 +1,646 @@
+/* The portfolio is a static page. Colors live here so cards and dialogs share both themes. */
+:root {
+	color-scheme: light;
+	--paper: #fff;
+	--surface: #fff;
+	--subtle: #f0eff5;
+	--ink: #20212b;
+	--muted: #565867;
+	--line: #dbdce5;
+	--accent: #584495;
+	--shadow: 0 8px 28px rgb(31 26 48 / 6%);
+	--radius: 1.2rem;
+	--gutter: clamp(1.1rem, 4vw, 4rem);
+	font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+}
+
+body[data-theme="dark"] {
+	color-scheme: dark;
+	--paper: #1a1b24;
+	--surface: #252632;
+	--subtle: #2c2e3d;
+	--ink: #f4f4f8;
+	--muted: #bdbfce;
+	--line: #434552;
+	--accent: #c9b6ff;
+	--shadow: 0 8px 28px rgb(0 0 0 / 14%);
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	isolation: isolate;
+	background: #5f4d93;
+	color: var(--ink);
+	font-size: 1rem;
+	line-height: 1.55;
+}
+
+h1, h2, h3, h4, p, dl, dd, figure {
+	margin: 0;
+}
+
+h1, h2, h3, h4 {
+	line-height: 1.14;
+	text-wrap: balance;
+}
+
+h2 {
+	margin-bottom: 1.5rem;
+	font-size: clamp(1.8rem, 3.2vw, 2.65rem);
+	font-weight: 650;
+	letter-spacing: -0.045em;
+}
+
+h3 {
+	font-size: 1.19rem;
+	letter-spacing: -0.025em;
+}
+
+button {
+	font: inherit;
+	color: inherit;
+	cursor: pointer;
+}
+
+a {
+	color: var(--accent);
+	text-underline-offset: 0.18em;
+}
+
+:focus-visible {
+	outline: 3px solid #8071d0;
+	outline-offset: 4px;
+}
+
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* The dotted field and two rings belong to the backdrop, outside the content panels. */
+.orbital-background {
+	position: fixed;
+	inset: 0;
+	z-index: -1;
+	overflow: hidden;
+	pointer-events: none;
+	background:
+		radial-gradient(ellipse at 5% 0%, rgb(224 162 171 / 72%), transparent 48%),
+		radial-gradient(ellipse at 97% 20%, rgb(115 118 182 / 65%), transparent 45%),
+		linear-gradient(125deg, #965e86, #58457c 58%, #3e426c);
+}
+
+.orbital-field {
+	position: absolute;
+	inset: -24px;
+	background-image: radial-gradient(rgb(255 255 255 / 22%) 0.8px, transparent 1px);
+	background-size: 24px 24px;
+}
+
+.orbit {
+	position: absolute;
+	width: clamp(27rem, 65vw, 80rem);
+	aspect-ratio: 1;
+	border: 1px solid rgb(255 255 255 / 25%);
+	border-radius: 50%;
+	box-shadow: 0 0 0 23px rgb(255 255 255 / 4%), 0 0 0 64px rgb(255 255 255 / 6%);
+}
+
+.orbit--left {
+	top: -4%;
+	right: 79%;
+}
+
+.orbit--right {
+	top: min(-20rem, -30vw);
+	left: 73%;
+}
+
+.orbit::before,
+.orbit::after {
+	content: "";
+	position: absolute;
+	border-radius: 50%;
+}
+
+.orbit::before {
+	inset: -65px;
+	border: 1px solid rgb(255 255 255 / 18%);
+}
+
+.orbit::after {
+	inset: -2px;
+	background: radial-gradient(circle at 50% 0.2%, #fff 2px, transparent 4px),
+		radial-gradient(circle at 50% 99.8%, #ffd6ba 2px, transparent 4px);
+	transform: rotate(85deg);
+}
+
+.page {
+	width: min(85%, 76rem);
+	margin-inline: auto;
+}
+
+.hero {
+	padding: clamp(4rem, 8vw, 8rem) var(--gutter) clamp(2.5rem, 5vw, 5rem);
+	color: white;
+	text-align: center;
+}
+
+.location,
+.eyebrow {
+	font-size: 0.73rem;
+	font-weight: 650;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+}
+
+.location {
+	margin-bottom: 1.1rem;
+}
+
+.hero h1 {
+	font-size: clamp(2.6rem, 6vw, 5.5rem);
+	font-weight: 350;
+	letter-spacing: -0.045em;
+	line-height: 1.08;
+}
+
+.hero h1 strong {
+	font-weight: 650;
+}
+
+.headline {
+	margin-top: 0.8rem;
+	font-size: clamp(1.15rem, 2vw, 1.6rem);
+}
+
+/* Navigation and content shell. The scroll margin leaves headings clear of the sticky nav. */
+#nav {
+	position: sticky;
+	top: 0;
+	z-index: 2;
+	display: flex;
+	justify-content: center;
+	gap: 0.3rem;
+	padding: 0.55rem;
+	border-block-end: 1px solid var(--line);
+	border-radius: var(--radius) var(--radius) 0 0;
+	background: var(--surface);
+}
+
+#nav a {
+	padding: 0.55rem 1rem;
+	border-radius: 2rem;
+	color: var(--muted);
+	font-size: 0.9rem;
+	text-decoration: none;
+}
+
+#nav a[aria-current],
+#nav a:hover {
+	background: var(--subtle);
+	color: var(--ink);
+}
+
+main {
+	border-radius: 0 0 var(--radius) var(--radius);
+	background: var(--paper);
+}
+
+main > section,
+#footer {
+	padding: clamp(2.4rem, 5vw, 4.6rem) var(--gutter);
+	scroll-margin-top: 4rem;
+}
+
+main > section > h2::after,
+.about-heading h2::after {
+	content: "";
+	display: block;
+	width: 4.5rem;
+	height: 2px;
+	margin-top: 0.55rem;
+	background: linear-gradient(90deg, #efa8b0, #a89cc8, #8cc9f0);
+}
+
+main > section + section {
+	border-top: 1px solid var(--line);
+}
+
+/* About and projects use the same surface and typography as the employer cards. */
+.about-heading {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1.3rem;
+	margin-bottom: 1.5rem;
+}
+
+.about-heading h2 {
+	margin-bottom: 0.55rem;
+}
+
+.lede {
+	max-width: 48ch;
+	color: var(--muted);
+	font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+}
+
+.portrait {
+	width: clamp(4.25rem, 8vw, 7rem);
+	aspect-ratio: 1;
+	object-fit: cover;
+	border: 3px solid var(--surface);
+	border-radius: 50%;
+	box-shadow: var(--shadow);
+}
+
+.about-grid,
+.project-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 1rem;
+}
+
+.about-grid article,
+.career-card,
+.project-card {
+	padding: clamp(1.15rem, 2.4vw, 2rem);
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	background: var(--surface);
+	box-shadow: var(--shadow);
+}
+
+.about-grid p,
+.project-card p {
+	margin-top: 0.6rem;
+	color: var(--muted);
+}
+
+.theme-switch {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	margin-top: 1.25rem;
+	color: var(--muted);
+	font-size: 0.86rem;
+	cursor: pointer;
+}
+
+.theme-switch input {
+	appearance: none;
+	width: 2.4rem;
+	height: 1.4rem;
+	margin: 0;
+	padding: 0.16rem;
+	border: 1px solid var(--line);
+	border-radius: 2rem;
+	background: #727485;
+	cursor: pointer;
+}
+
+.theme-switch input::before {
+	content: "";
+	display: block;
+	width: 0.95rem;
+	height: 0.95rem;
+	border-radius: 50%;
+	background: white;
+}
+
+.theme-switch input:checked {
+	background: var(--accent);
+}
+
+.theme-switch input:checked::before {
+	transform: translateX(0.94rem);
+}
+
+/* Experience. The first two cards feature the current role and the previous employer. */
+.experience-grid {
+	display: grid;
+	grid-template-columns: repeat(6, minmax(0, 1fr));
+	gap: 1rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.career-card {
+	--card-glow: rgb(168 156 200 / 18%);
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	grid-column: span 2;
+	gap: 0.45rem;
+	min-width: 0;
+	background: radial-gradient(ellipse at top left, var(--card-glow), transparent 65%), var(--surface);
+}
+
+.career-card:nth-child(-n+2) {
+	grid-column: span 3;
+}
+
+.career-card--plaid {
+	--card-glow: rgb(88 199 171 / 16%);
+}
+
+.career-card--commure {
+	--card-glow: rgb(140 201 240 / 22%);
+}
+
+.career-card--elevance {
+	--card-glow: rgb(239 168 176 / 18%);
+}
+
+.career-card--ngr {
+	--card-glow: rgb(155 178 225 / 20%);
+}
+
+.career-card h3 {
+	font-size: clamp(1.35rem, 2vw, 1.7rem);
+}
+
+.eyebrow, .dates, .stack {
+	color: var(--muted);
+}
+
+.dates, .stack {
+	font-size: 0.85rem;
+}
+
+.role {
+	font-weight: 550;
+}
+
+.stack {
+	margin-top: auto;
+	padding-top: 0.8rem;
+}
+
+/* Use measured results when available and named deliverables for newer roles. */
+.metrics {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.15rem), 1fr));
+	gap: 0.85rem;
+	margin: auto 0 0;
+	padding-block: 1rem 0.65rem;
+}
+
+.metrics div {
+	display: flex;
+	flex-direction: column-reverse;
+	justify-content: flex-end;
+	gap: 0.3rem;
+	padding-inline-start: 0.7rem;
+	border-inline-start: 2px solid var(--line);
+}
+
+.metrics dt {
+	color: var(--muted);
+	font-size: 0.78rem;
+}
+
+.metrics dd {
+	color: var(--accent);
+	font-size: clamp(1.1rem, 1.55vw, 1.55rem);
+	overflow-wrap: break-word;
+	font-weight: 620;
+	line-height: 1.2;
+	letter-spacing: -0.045em;
+}
+
+/* The button's hit area covers the card while its content remains semantic HTML. */
+.card-link {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	width: 100%;
+	margin-top: 0.4rem;
+	padding: 0.8rem 0 0;
+	border: 0;
+	border-top: 1px solid var(--line);
+	background: transparent;
+	color: var(--accent);
+	font-size: 0.88rem;
+	font-weight: 600;
+}
+
+.card-link::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: var(--radius);
+}
+
+.card-link:focus-visible::after {
+	outline: 3px solid var(--accent);
+}
+
+/* Native dialogs provide Escape and focus containment. Hidden tab panels stay out of the tab order. */
+body:has(.role-dialog[open]) {
+	overflow: hidden;
+}
+
+.role-dialog {
+	width: min(42rem, calc(100% - 2rem));
+	max-height: 85vh;
+	max-height: 85dvh;
+	padding: 0;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	background: var(--surface);
+	color: var(--ink);
+	box-shadow: 0 24px 80px rgb(0 0 0 / 25%);
+}
+
+.role-dialog::backdrop {
+	background: rgb(17 18 27 / 58%);
+	backdrop-filter: blur(5px);
+}
+
+.dialog-content {
+	position: relative;
+	padding: clamp(1.25rem, 3.4vw, 2.5rem);
+}
+
+.dialog-content header {
+	margin-bottom: 1rem;
+	padding-right: 2.2rem;
+}
+
+.dialog-content header p {
+	margin-top: 0.35rem;
+}
+
+.dialog-content .stack {
+	padding-top: 0;
+}
+
+.work-highlights > div {
+	padding-block: 0.7rem;
+	border-top: 1px solid var(--line);
+}
+
+.work-highlights dt {
+	margin-bottom: 0.2rem;
+	font-weight: 650;
+}
+
+.work-highlights dd {
+	color: var(--muted);
+}
+
+.dialog-close {
+	position: absolute;
+	top: 0.9rem;
+	right: 0.9rem;
+	width: 2.15rem;
+	height: 2.15rem;
+	border: 0;
+	border-radius: 50%;
+	background: var(--subtle);
+	font-size: 1.5rem;
+	line-height: 1;
+}
+
+.dialog-content h4 {
+	margin: 1.25rem 0 0.45rem;
+	font-size: 1.1rem;
+}
+
+.dialog-content ul {
+	padding-inline-start: 1.2rem;
+}
+
+.dialog-content li + li {
+	margin-top: 0.55rem;
+}
+
+.company-link,
+.more-projects {
+	display: inline-block;
+	margin-top: 1.35rem;
+	font-weight: 550;
+}
+
+.role-tabs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4rem;
+	margin-top: 1.3rem;
+}
+
+.role-tabs button {
+	padding: 0.42rem 0.75rem;
+	border: 1px solid var(--line);
+	border-radius: 2rem;
+	background: transparent;
+	font-size: 0.85rem;
+}
+
+.role-tabs [aria-selected="true"] {
+	border-color: var(--accent);
+	background: var(--subtle);
+	color: var(--accent);
+	font-weight: 650;
+}
+
+.project-card {
+	display: flex;
+	flex-direction: column;
+	background: #5f4d93;
+	color: #fff;
+	text-decoration: none;
+}
+
+.project-card p,
+.project-card .stack {
+	color: #f0eaf9;
+}
+
+#footer,
+#footer a {
+	color: #eeedf6;
+}
+
+.social-links {
+	display: flex;
+	gap: 1rem;
+	margin: 1rem 0 2rem;
+	font-size: 1.3rem;
+}
+
+#footer small {
+	color: #f4edf6;
+}
+
+/* Fewer columns keep figures readable. Motion is opt-in to the device preference. */
+@media (max-width: 58rem) {
+	.experience-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.experience-grid > li:nth-child(n) { grid-column: auto; }
+	.experience-grid > li:last-child { grid-column: 1 / -1; }
+}
+
+@media (max-width: 40rem) {
+	.page { width: calc(100% - 1.25rem); }
+	#nav { flex-wrap: wrap; gap: 0; }
+	#nav a { padding: 0.4rem; font-size: 0.76rem; }
+	.about-grid, .experience-grid, .project-grid { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	html { scroll-behavior: smooth; }
+
+	.orbital-field {
+		transform: translate(var(--orbit-x, 0px), var(--orbit-y, 0px));
+		transition: transform 350ms ease-out;
+	}
+
+	.orbit::after {
+		animation: orbit-travel 65s linear infinite;
+	}
+
+	.orbit--right::after {
+		animation-direction: reverse;
+		animation-delay: -14s;
+	}
+
+	.career-card, .project-card, .theme-switch input::before {
+		transition: transform 200ms ease, box-shadow 200ms ease;
+	}
+
+	.role-dialog[open] {
+		animation: open-dialog 180ms ease-out;
+	}
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+	.career-card:hover, .project-card:hover {
+		transform: translateY(-3px);
+		box-shadow: 0 14px 34px rgb(38 33 54 / 12%);
+	}
+}
+
+@keyframes orbit-travel {
+	from { transform: rotate(85deg); }
+	to { transform: rotate(445deg); }
+}
+
+@keyframes open-dialog {
+	from { opacity: 0; transform: translateY(6px); }
+	to { opacity: 1; transform: translateY(0); }
+}

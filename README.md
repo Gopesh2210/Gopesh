@@ -1,45 +1,40 @@
-## 👋 Hi there
+# Gopesh Rajderkar
 
-## I am Gopesh , a full stack developer. 
+Senior Software Engineer · San Francisco
 
-<p>
-  <a href="https://www.linkedin.com/in/gopeshrajderkar" target="_blank">
-    <img src="https://img.shields.io/badge/linkedin-%230077B5.svg?&style=for-the-badge&logo=linkedin&logoColor=white" />
-  </a>
-  <a href="https://www.youtube.com/user/TheGopesh" target="_blank">
-    <img src="https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white" />
-  </a>
-</p>
+I enjoy building backend systems and figuring out how they behave under load, where they fail, and how they recover.
 
-- I am a passionate problem solving and love to deal with real world problems through codes.
-- I have worked with Plaid, Commure, Anthem, Next Generation Robotics, and Tata Consultancy Services, particularly in developing user-centric recommendation systems, cross-platform apps, and data management systems.
-- Beyond this I am a hobby travel vlogger running a youtube channel about my adventures.
+[Portfolio](https://gopesh2210.github.io/Gopesh/) · [LinkedIn](https://www.linkedin.com/in/gopeshrajderkar) · [Instagram (@blitzgo360)](https://www.instagram.com/blitzgo360/)
 
-## Primary tech stack
+## Professional experience
 
-### Frontend
-<p>
-  <img src="https://img.shields.io/badge/angular%20-%23DD0031.svg?&style=for-the-badge&logo=angular&logoColor=white" />
-  <img src="https://img.shields.io/badge/react%20-%2320232a.svg?&style=for-the-badge&logo=react&logoColor=%2361DAFB" />
-  <img src="https://img.shields.io/badge/bootstrap%20-%23563D7C.svg?&style=for-the-badge&logo=bootstrap&logoColor=white" />
-  <img src="https://img.shields.io/badge/Material--UI-0081CB?style=for-the-badge&logo=material-ui&logoColor=white" />
-  
-</p>
+### Plaid · Software Engineer
 
-### Backend
-<p>
-  <img src="https://img.shields.io/badge/node.js%20-%2343853D.svg?&style=for-the-badge&logo=node.js&logoColor=white" />
-  <img src="https://img.shields.io/badge/Spring-6DB33F?style=for-the-badge&logo=spring&logoColor=white" />
-  <img src="https://img.shields.io/badge/SQL%20Server-%2307405e.svg?&style=for-the-badge&logo=microsoft&logoColor=white" />
-  <img src="https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white" />
-  <img src="https://img.shields.io/badge/MySQL-00000F?style=for-the-badge&logo=mysql&logoColor=white" /> 
-  <img src="https://img.shields.io/badge/Express.js-404D59?style=for-the-badge" /> 
-</p>
-  
+**Customer Foundations · October 2026 – Present**
 
-### Cloud
+Building **Universal Partner Token** in Go so fintech partners can authenticate Plaid API requests on behalf of the businesses they serve. The work spans partner authentication and the lifecycle of the access token used for those requests.
 
-<p>
- <img src="https://img.shields.io/badge/Amazon_AWS-232F3E?style=for-the-badge&logo=amazon-aws&logoColor=white" />
- <img src="https://img.shields.io/badge/Microsoft_Azure-0089D6?style=for-the-badge&logo=microsoft-azure&logoColor=white" />
-</p>
+### Commure · Revenue Cycle Management
+
+**April 2024 – October 2026**
+
+Built healthcare billing software for health centers and hospitals, then led a team of four engineers working on claims processing.
+
+| Career progression | Selected work |
+| --- | --- |
+| Software Engineer | Built billing for health centers and the platform’s first hospital client. Modeled charges in PostgreSQL to reconcile 100,000+ transactions a week. |
+| Software Engineer II | Refactored the billing rules engine and cut automated claim submission queries from 6 seconds to under 1 second. |
+| Senior Software Engineer | Built an asynchronous pipeline that validated 100,000+ patient encounters a day and applied JSONPath rules to nested records during ingestion. |
+| Engineering Manager | Managed four engineers, set quarterly priorities, and coached the team through design reviews and delivery. |
+
+Earlier work includes analytics for Elevance Health’s Sydney assistant, a trainer–client marketplace at Next Generation Robotics, and enterprise applications at Tata Consultancy Services.
+
+## Technologies
+
+- **Backend and data** · Go, Python, Java, FastAPI, Spring Boot, Node.js, PostgreSQL, TiDB
+- **Cloud and observability** · GCP, AWS, Azure, Prometheus, Grafana, Chronosphere
+- **Frontend** · React, React Native, Angular, JavaScript
+
+## Local preview and editing
+
+Open [index.html](index.html) directly in a browser. Each company’s card and detail dialog sit together in that file. The [portfolio stylesheet](assets/css/portfolio.css) contains the theme, responsive layouts, and background animation.
